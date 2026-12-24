@@ -13,7 +13,7 @@ from datetime import datetime
 # =====================================
 
 st.set_page_config(
-    page_title="Intelligent CCTV AI",
+    page_title="Intelligent CCTV Surveillance",
     page_icon="📹",
     layout="wide"
 )
@@ -36,7 +36,7 @@ h1 {
 """, unsafe_allow_html=True)
 
 st.title("📹 Intelligent CCTV Surveillance")
-st.caption("Deep Learning-Based Anomaly Detection | AI Security System")
+st.caption("Motion-Based Anomaly Detection | OpenCV Computer Vision")
 
 st.divider()
 
@@ -52,8 +52,9 @@ source = st.sidebar.selectbox(
 )
 
 motion_threshold = st.sidebar.slider(
-    "Motion Sensitivity",
-    5, 100, 25
+    "Motion Sensitivity (MOG2 variance threshold)",
+    5, 100, 40,
+    help="Lower values make background subtraction more sensitive to motion.",
 )
 
 min_area = st.sidebar.slider(
@@ -87,7 +88,7 @@ def process_video(cap, max_seconds=None):
 
     background = cv2.createBackgroundSubtractorMOG2(
         history=300,
-        varThreshold=40,
+        varThreshold=motion_threshold,
         detectShadows=False
     )
 
@@ -243,7 +244,7 @@ def process_video(cap, max_seconds=None):
         video_display.image(
             rgb_frame,
             channels="RGB",
-            width="stretch"
+            use_container_width=True
         )
 
         time.sleep(0.01)
@@ -268,11 +269,12 @@ if source == "Upload CCTV Video":
 
         st.video(uploaded_file)
 
-        if st.button("▶ Start AI Surveillance", type="primary"):
+        if st.button("▶ Start Surveillance", type="primary"):
 
+            suffix = os.path.splitext(uploaded_file.name)[1] or ".mp4"
             with tempfile.NamedTemporaryFile(
                 delete=False,
-                suffix=".mp4"
+                suffix=suffix
             ) as temp_file:
 
                 uploaded_file.seek(0)
@@ -304,7 +306,7 @@ if source == "Upload CCTV Video":
 
                     st.dataframe(
                         alerts,
-                        width="stretch"
+                        use_container_width=True
                     )
 
                     csv_data = alerts.to_csv(
@@ -416,5 +418,5 @@ st.divider()
 
 st.caption(
     "Intelligent CCTV Surveillance System | "
-    "Python + OpenCV | Academic AI Project"
+    "Python + OpenCV | Academic Computer Vision Project"
 )
