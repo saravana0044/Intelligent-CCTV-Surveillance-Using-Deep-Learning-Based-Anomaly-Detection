@@ -1,4 +1,4 @@
-# Intelligent CCTV Surveillance — Motion-Based Anomaly Detection
+#Intelligent-CCTV-Surveillance-Motion-Anomaly-Detection
 
 A Streamlit application that analyses CCTV-style video and flags frames with
 unusual amounts of motion. It uses classic computer-vision techniques —
